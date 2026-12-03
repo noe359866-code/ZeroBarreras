@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accesibilidad Universal Global — Universal Accessibility Worldwide</title>
+<style>
+:root{--bg:#f6f8f7;--card:#fff;--ink:#10231f;--muted:#5a6d68;--teal:#0f766e;--blue:#1d4ed8;--line:#dbe7e3;--radius:18px;--shadow:0 10px 30px rgba(16,35,31,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+body.big{font-size:19px}body.contrast{--bg:#000;--card:#111;--ink:#fff;--muted:#d1d5db;--line:#374151}
+a{color:var(--blue)}:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.skip{position:absolute;left:-9999px}.skip:focus{position:static;width:auto;height:auto;padding:10px;background:#fff}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px 20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800}
+.logo-badge{width:42px;height:42px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:22px}
+.nav nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.nav nav a{text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:999px;font-weight:600;font-size:.92rem}
+.nav nav a:hover{background:#e6f2ef}
+.btn{appearance:none;border:0;cursor:pointer;padding:12px 18px;border-radius:999px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:var(--teal);color:#fff}.btn-ghost{background:#fff;border:1.5px solid var(--teal);color:var(--teal)}
+.btn-small{padding:8px 12px;font-size:.9rem}
+.btn.active{background:var(--teal);color:#fff}
+.hero{max-width:1180px;margin:28px auto 0;padding:36px 20px;background:linear-gradient(135deg,#0f766e,#1e3a8a);color:#fff;border-radius:28px;box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.05;margin:12px 0}
+.hero p{font-size:1.1rem;max-width:800px;opacity:.96}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;max-width:1180px;margin:18px auto;padding:0 20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.stat b{font-size:1.9rem;display:block;line-height:1.1}
+.stat span{color:var(--muted);font-size:.92rem}
+.wrap{max-width:1180px;margin:auto;padding:10px 20px 60px}
+section{margin-top:42px}h2{font-size:1.9rem;margin:0 0 8px}.lead{color:var(--muted);max-width:860px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.card h3{margin:8px 0;font-size:1.2rem}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:.8rem;font-weight:700}
+.pill-teal{background:#ccfbf1;color:#115e59}.pill-amber{background:#fef3c7;color:#92400e}.pill-red{background:#fee2e2;color:#991b1b}.pill-green{background:#dcfce7;color:#166534}.pill-blue{background:#dbeafe;color:#1e40af}.pill-purple{background:#ede9fe;color:#5b21b6}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.chip{border:1.5px solid var(--line);background:#fff;padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:700}
+.chip.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.barrier{border-left:6px solid var(--teal)}.barrier.visual{border-color:#7c3aed}.barrier.auditiva{border-color:#db2777}.barrier.cognitiva{border-color:#d97706}
+.solucion{background:#ecfdf5;border:1px dashed #6ee7b7;border-radius:12px;padding:12px;margin-top:10px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#0f766e;color:#fff}
+.check-item{display:flex;gap:10px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px;margin-top:10px;background:var(--card);flex-wrap:wrap}
+.check-item input[type=radio]{margin-top:5px;width:20px;height:20px;accent-color:var(--teal)}
+.check-item small{color:var(--muted);display:block}
+.score-box{position:sticky;top:76px}.score-big{font-size:3.2rem;font-weight:900;line-height:1}
+.progress{height:14px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin:12px 0}.progress>div{height:100%;background:linear-gradient(90deg,#14b8a6,#0f766e);width:0%;transition:width .4s}
+.result-list li{margin:6px 0}
+.timeline{display:grid;gap:12px;margin-top:16px}.timeline-item{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:14px;padding:16px}
+footer{background:#10231f;color:#d1fae5;padding:36px 20px;margin-top:60px}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+@media print{header,.hero-actions,.filters,.toolbar{display:none}body{background:#fff}}
+
+@media(max-width:760px){#auditoria>.grid{grid-template-columns:1fr!important}.score-box{position:static}.nav nav{margin-left:0}.hero{margin:18px 12px 0}.check-item{gap:8px}}
+body.contrast header{background:#111}body.contrast .chip,body.contrast .btn-ghost{background:#151515;color:#fff}body.contrast .solucion{background:#06382f;color:#fff}
+fieldset.check-item{min-width:0}fieldset legend{font-weight:700}input,select{font:inherit}button,a,input,select{scroll-margin-top:180px}section{scroll-margin-top:160px}
+@media print{.score-box{position:static}section,.card{break-inside:avoid}#auditoria>.grid{grid-template-columns:1fr!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido" data-i18n="skip">Saltar al contenido</a>
+<header><div class="nav">
+<div class="logo"><span class="logo-badge" aria-hidden="true">🌍</span> <span data-i18n="brand">Accesibilidad Universal Global</span></div>
+<nav aria-label="Principal">
+<a href="#marco" data-i18n="nav1">Marco universal</a><a href="#principios" data-i18n="nav2">Principios</a><a href="#barreras" data-i18n="nav3">Barreras</a><a href="#auditoria" data-i18n="nav4">Auditoría</a><a href="#mundo" data-i18n="nav5">Casos del mundo</a><a href="#soluciones" data-i18n="nav6">Soluciones</a><a href="#normativa" data-i18n="nav7">Normativa</a>
+</nav>
+<div class="toolbar" role="group" aria-label="Idioma y unidades">
+<button class="btn btn-ghost btn-small active" id="btnES" onclick="setLang('es')">ES</button>
+<button class="btn btn-ghost btn-small" id="btnEN" onclick="setLang('en')">EN</button>
+<button class="btn btn-ghost btn-small active" id="btnMetric" onclick="setUnits('metric')">Métrico</button>
+<button class="btn btn-ghost btn-small" id="btnImperial" onclick="setUnits('imperial')">Imperial</button>
+<button class="btn btn-ghost btn-small" onclick="document.body.classList.toggle('big')">A+</button>
+<button class="btn btn-ghost btn-small" onclick="document.body.classList.toggle('contrast')">◐</button>
+</div>
+</div></header>
+
+<div class="hero">
+<p class="pill" style="background:#fff;color:#92400e" data-i18n="heroPill">♿ Diseño universal · CRPD ONU · ISO 21542 · European Accessibility Act · ADA</p>
+<h1 data-i18n="heroTitle">Criterios casi universales para cumplir objetivos de accesibilidad en todo el mundo</h1>
+<p data-i18n="heroText">Una misma lógica en cualquier país: que todas las personas puedan llegar, entrar, orientarse, usar y salir con autonomía, seguridad y dignidad — en edificios, zonas verdes y polideportivos.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#auditoria" style="background:#fff;color:#0f766e" data-i18n="heroBtn1">▶ Hacer auditoría universal</a>
+<button class="btn btn-ghost" onclick="exportEnglish()" style="background:transparent;color:#fff;border-color:#fff" data-i18n="heroBtn2">⬇ Exportar en inglés (EN)</button>
+<button class="btn btn-ghost" onclick="window.print()" style="background:transparent;color:#fff;border-color:#fff" data-i18n="heroBtn3">🖨 Imprimir / PDF</button>
+</div>
+</div>
+
+<div class="stats">
+<div class="stat"><b>1.300 M</b><span data-i18n="stat1">personas con discapacidad significativa en el mundo (OMS: ~1 de cada 6).</span></div>
+<div class="stat"><b>CRPD Art. 9</b><span data-i18n="stat2">ONU: acceso en igualdad al entorno físico, transporte, información y servicios.</span></div>
+<div class="stat"><b>ISO 21542:2021</b><span data-i18n="stat3">Estándar internacional de accesibilidad del entorno construido.</span></div>
+<div class="stat"><b>EAA 2019/882</b><span data-i18n="stat4">European Accessibility Act: desde 28-06-2025 en la UE.</span></div>
+</div>
+
+<main id="contenido" class="wrap">
+
+<section id="marco">
+<h2 data-i18n="s1t">1 · Marco universal</h2>
+<p class="lead" data-i18n="s1l">Estos marcos orientan el diseño; no garantizan cumplimiento legal. Verifica la normativa aplicable en cada país.</p>
+<div class="grid">
+<article class="card"><span class="pill pill-blue">ONU</span><h3>CRPD Art. 2 y 9</h3><p data-i18n="s1a">Diseño universal: utilizable por todas las personas en la mayor medida posible, sin adaptación especializada. Art. 9: acceso en igualdad, normas mínimas, braille/lectura fácil, asistencia y lengua de señas.</p></article>
+<article class="card"><span class="pill pill-teal">UE</span><h3>European Accessibility Act 2019/882</h3><p data-i18n="s1b">Desde 28-06-2025. Productos y servicios clave accesibles; los Estados pueden exigir entorno construido accesible.</p></article>
+<article class="card"><span class="pill pill-purple">ISO</span><h3>ISO 21542:2021 + EN 17210</h3><p data-i18n="s1c">Acceder, circular, usar y evacuar. Huella silla 800×1.300 mm. Verifica alcance y excepciones en la norma aplicable.</p></article>
+<article class="card"><span class="pill pill-amber">EE. UU.</span><h3>ADA Standards</h3><p data-i18n="s1d">Referencia métrica: ruta ≥915 mm (36"), giro 1.525 mm (60"), puerta ≥815 mm (32"), rampa ≤1:12.</p></article>
+</div>
+</section>
+
+<section id="principios">
+<h2 data-i18n="s2t">2 · Los 7 principios del diseño universal</h2>
+<div class="grid" id="principlesGrid"></div>
+</section>
+
+<section id="barreras">
+<h2 data-i18n="s3t">3 · Explorador universal de barreras</h2>
+<div class="filters"><button class="chip active" data-filter="todas" data-i18n="fAll">Todas</button><button class="chip" data-filter="movilidad" data-i18n="fMob">♿ Movilidad</button><button class="chip" data-filter="visual" data-i18n="fVis">👁 Visual</button><button class="chip" data-filter="auditiva" data-i18n="fAud">👂 Auditiva</button><button class="chip" data-filter="cognitiva" data-i18n="fCog">🧠 Cognitiva</button></div>
+<div class="grid" id="barrierGrid"></div>
+</section>
+
+<section id="auditoria">
+<h2 data-i18n="s4t">4 · Auditoría universal interactiva</h2>
+<p class="lead" data-i18n="s4l">Preauditoría orientativa, no certificación ISO/EN/ADA. Los ítems pendientes no se consideran incumplimientos.</p>
+<div class="grid" style="grid-template-columns:2fr 1fr;align-items:start">
+<div class="card">
+<label><strong data-i18n="placeName">Nombre del espacio</strong><br><input id="placeName" type="text" placeholder="Ej.: Biblioteca, Parque, Centro deportivo" style="width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;margin-top:6px"></label>
+<label style="display:block;margin-top:12px"><strong data-i18n="placeType">Tipo</strong><br><select id="placeType" style="width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;margin-top:6px"><option>Edificio</option><option>Zona verde</option><option>Polideportivo</option><option>Transporte</option><option>Mixto</option></select></label>
+<div id="checklist"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn btn-primary" onclick="calculateScore()" data-i18n="calc">Calcular valoración</button><button class="btn btn-ghost" onclick="resetChecklist()" data-i18n="reset">Reiniciar</button><button class="btn btn-ghost" onclick="exportEnglish()" data-i18n="exportEN">⬇ Exportar en inglés</button></div>
+</div>
+<aside class="card score-box"><h3 data-i18n="yourScore">Tu valoración universal</h3><div class="score-big" id="scoreBig">—</div><p id="scoreLabel" style="color:var(--muted)">—</p><div class="progress"><div id="progressBar"></div></div><p id="scoreDetail" style="font-size:.92rem;color:var(--muted)"></p><h4 data-i18n="plan">Plan de mejora prioritario</h4><ul class="result-list" id="recommendations"><li>—</li></ul></aside>
+</div>
+</section>
+
+<section id="mundo">
+<h2 data-i18n="s5t">5 · Casos del mundo</h2>
+<div class="grid">
+<article class="card"><span class="pill pill-green">Referente</span><h3>Madrid Río</h3><p data-i18n="c1">Diseño universal desde el proyecto.</p></article>
+<article class="card"><span class="pill pill-amber">Parcial</span><h3>Retiro, Madrid</h3><p data-i18n="c2">Patrimonio con barreras de señalización y desniveles; CRPD exige ajustes razonables.</p></article>
+<article class="card"><span class="pill pill-blue">Referente</span><h3>Superilles, Barcelona</h3><p data-i18n="c3">Peatonalización con plataforma única.</p></article>
+<article class="card"><span class="pill pill-teal">Referente</span><h3>Singapur BFA</h3><p data-i18n="c4">Política nacional de accesibilidad.</p></article>
+<article class="card"><span class="pill pill-red">Contraste</span><h3>Metro de Nueva York</h3><p data-i18n="c5">Brecha histórica; necesita plan de ascensores.</p></article>
+<article class="card"><span class="pill pill-purple">Referente</span><h3>Copenhague</h3><p data-i18n="c6">Movilidad activa + accesibilidad.</p></article>
+</div>
+</section>
+
+<section id="soluciones">
+<h2 data-i18n="s6t">6 · Soluciones universales con medidas (ISO / ADA / EN)</h2>
+<p class="lead" data-i18n="s6l">Usa el botón Métrico / Imperial para ver las medidas en mm o pulgadas. Las conversiones no son requisitos ADA.</p>
+<div style="overflow:auto"><table><thead><tr><th data-i18n="th1">Elemento</th><th data-i18n="th2">Criterio universal</th><th data-i18n="th3">Por qué</th></tr></thead><tbody id="solutionsBody"></tbody></table></div>
+</section>
+
+<section id="normativa">
+<h2 data-i18n="s7t">7 · Normativa mundial</h2>
+<div class="timeline">
+<div class="timeline-item" data-i18n="n1"><strong>1. CRPD (ONU).</strong> El derecho.</div>
+<div class="timeline-item" data-i18n="n2"><strong>2. ISO 21542 + EN 17210.</strong> Requisitos funcionales.</div>
+<div class="timeline-item" data-i18n="n3"><strong>3. ADA como calculadora.</strong> Contrasta el alcance y los requisitos con un profesional local.</div>
+<div class="timeline-item" data-i18n="n4"><strong>4. Tu norma local.</strong> UE EAA, España CTE, Reino Unido Equality Act, EE. UU. ADA.</div>
+<div class="timeline-item" data-i18n="n5"><strong>5. Con personas usuarias.</strong> Audita, mantén y forma al personal.</div>
+</div>
+</section>
+</main>
+<footer><div style="max-width:1180px;margin:auto"><strong>Accesibilidad Universal Global / Universal Accessibility Worldwide</strong><p>ONU CRPD · Directiva (UE) 2019/882 · ISO 21542:2021 · EN 17210 · ADA Standards</p></div></footer>
+
+<script>
+let LANG='es', UNITS='metric';
+const I18N={
+es:{skip:"Saltar al contenido",brand:"Accesibilidad Universal Global",nav1:"Marco universal",nav2:"Principios",nav3:"Barreras",nav4:"Auditoría",nav5:"Casos del mundo",nav6:"Soluciones",nav7:"Normativa",heroPill:"♿ Diseño universal · CRPD ONU · ISO 21542 · European Accessibility Act · ADA",heroTitle:"Criterios casi universales para cumplir objetivos de accesibilidad en todo el mundo",heroText:"Una misma lógica en cualquier país: que todas las personas puedan llegar, entrar, orientarse, usar y salir con autonomía, seguridad y dignidad — en edificios, zonas verdes y polideportivos.",heroBtn1:"▶ Hacer auditoría universal",heroBtn2:"⬇ Exportar en inglés (EN)",heroBtn3:"🖨 Imprimir / PDF",stat1:"personas con discapacidad significativa en el mundo (OMS: ~1 de cada 6).",stat2:"ONU: acceso en igualdad al entorno físico, transporte, información y servicios.",stat3:"Estándar internacional de accesibilidad del entorno construido.",stat4:"European Accessibility Act: desde 28-06-2025 en la UE.",s1t:"1 · Marco universal",s1l:"Estos marcos orientan el diseño; no garantizan cumplimiento legal. Verifica la normativa aplicable en cada país.",s1a:"Diseño universal: utilizable por todas las personas en la mayor medida posible, sin adaptación especializada. Art. 9: acceso en igualdad, normas mínimas, braille/lectura fácil, asistencia y lengua de señas.",s1b:"Desde 28-06-2025. Productos y servicios clave accesibles; los Estados pueden exigir entorno construido accesible.",s1c:"Acceder, circular, usar y evacuar. Huella silla 800×1.300 mm. Verifica alcance y excepciones en la norma aplicable.",s1d:"Referencia métrica: ruta ≥915 mm (36\"), giro 1.525 mm (60\"), puerta ≥815 mm (32\"), rampa ≤1:12.",s2t:"2 · Los 7 principios del diseño universal",s3t:"3 · Explorador universal de barreras",fAll:"Todas",fMob:"♿ Movilidad",fVis:"👁 Visual",fAud:"👂 Auditiva",fCog:"🧠 Cognitiva",s4t:"4 · Auditoría universal interactiva",s4l:"Preauditoría orientativa, no certificación ISO/EN/ADA. Los ítems pendientes no se consideran incumplimientos.",placeName:"Nombre del espacio",placeType:"Tipo",calc:"Calcular valoración",reset:"Reiniciar",exportEN:"⬇ Exportar en inglés",yourScore:"Tu valoración universal",plan:"Plan de mejora prioritario",s5t:"5 · Casos del mundo",c1:"Diseño universal desde el proyecto.",c2:"Patrimonio con barreras de señalización y desniveles; CRPD exige ajustes razonables.",c3:"Peatonalización con plataforma única.",c4:"Política nacional de accesibilidad.",c5:"Brecha histórica; necesita plan de ascensores.",c6:"Movilidad activa + accesibilidad.",s6t:"6 · Soluciones universales con medidas (ISO / ADA / EN)",s6l:"Usa el botón Métrico / Imperial para ver las medidas en mm o pulgadas. Las conversiones no son requisitos ADA.",th1:"Elemento",th2:"Criterio universal",th3:"Por qué",s7t:"7 · Normativa mundial",n1:"1. CRPD (ONU). El derecho.",n2:"2. ISO 21542 + EN 17210. Requisitos funcionales.",n3:"3. ADA como calculadora. Contrasta el alcance y los requisitos con un profesional local.",n4:"4. Tu norma local. UE EAA, España CTE, Reino Unido Equality Act, EE. UU. ADA.",n5:"5. Con personas usuarias. Audita, mantén y forma al personal.",sol:"✅ Solución universal:",yes:"Cumple",partial:"Parcial",no:"No",scorePrompt:"Responde y pulsa Calcular.",noResults:"Aún sin resultados.",universal:"🟢 Índice orientativo alto",accessible:"🟢 Índice orientativo favorable",partialLevel:"🟡 Parcialmente accesible",notAccessible:"🔴 No accesible",improve:"Mejorar: "},
+en:{skip:"Skip to content",brand:"Universal Accessibility Worldwide",nav1:"Universal framework",nav2:"Principles",nav3:"Barriers",nav4:"Audit",nav5:"World cases",nav6:"Solutions",nav7:"Regulations",heroPill:"♿ Universal design · UN CRPD · ISO 21542 · European Accessibility Act · ADA",heroTitle:"Near-universal criteria to meet accessibility goals anywhere in the world",heroText:"One logic in every country: everyone can arrive, enter, orient themselves, use and leave with autonomy, safety and dignity — in buildings, green spaces and sports facilities.",heroBtn1:"▶ Start universal audit",heroBtn2:"⬇ Export in English",heroBtn3:"🖨 Print / PDF",stat1:"people worldwide live with significant disability (WHO: ~1 in 6).",stat2:"UN: equal access to the physical environment, transport, information and services.",stat3:"International standard for accessibility of the built environment.",stat4:"European Accessibility Act: in force in the EU since 28-06-2025.",s1t:"1 · Universal framework",s1l:"These frameworks guide design; they do not guarantee legal compliance. Check applicable local requirements.",s1a:"Universal design: usable by all people to the greatest extent possible, without specialised adaptation. Art. 9: equal access, minimum standards, Braille/easy-read, assistance and sign language.",s1b:"Since 28-06-2025. Key products and services must be accessible; Member States may require accessible built environment.",s1c:"Approach, circulate, use and evacuate. Wheelchair footprint 800×1,300 mm. Check scope and exceptions in the applicable standard.",s1d:"Metric reference: route ≥915 mm (36\"), turning 1,525 mm (60\"), door ≥815 mm (32\"), ramp ≤1:12.",s2t:"2 · The 7 principles of universal design",s3t:"3 · Universal barrier explorer",fAll:"All",fMob:"♿ Mobility",fVis:"👁 Vision",fAud:"👂 Hearing",fCog:"🧠 Cognitive",s4t:"4 · Interactive universal audit",s4l:"Indicative pre-audit, not ISO/EN/ADA certification. Unanswered items are not treated as failures.",placeName:"Name of the space",placeType:"Type",calc:"Calculate score",reset:"Reset",exportEN:"⬇ Export in English",yourScore:"Your universal score",plan:"Priority improvement plan",s5t:"5 · World cases",c1:"Universal design from the project stage.",c2:"Heritage site with signage and level barriers; CRPD requires reasonable accommodation.",c3:"Pedestrianisation with single platform.",c4:"National accessibility policy.",c5:"Historic gap; needs a lift plan.",c6:"Active mobility + accessibility.",s6t:"6 · Universal solutions with measurements (ISO / ADA / EN)",s6l:"Use the Metric / Imperial button to see measurements in mm or inches. Conversions are not ADA requirements.",th1:"Element",th2:"Universal criterion",th3:"Why",s7t:"7 · Worldwide regulations",n1:"1. CRPD (UN). The right.",n2:"2. ISO 21542 + EN 17210. Functional requirements.",n3:"3. ADA as calculator. Check scope and requirements with a local professional.",n4:"4. Your local law. EU EAA, Spain CTE, UK Equality Act, US ADA.",n5:"5. With users. Audit, maintain and train staff.",sol:"✅ Universal solution:",yes:"Yes",partial:"Partial",no:"No",scorePrompt:"Answer and press Calculate.",noResults:"No results yet.",universal:"🟢 High indicative score",accessible:"🟢 Favourable indicative score",partialLevel:"🟡 Partially accessible",notAccessible:"🔴 Not accessible",improve:"Improve: "}
+};
+
+const principles=[
+{es:["Uso equitativo","Útil para diversas capacidades, sin segregar."],en:["Equitable use","Useful for diverse abilities, without segregation."]},
+{es:["Flexibilidad","Admite preferencias y ritmos distintos."],en:["Flexibility in use","Accommodates different preferences and pace."]},
+{es:["Simple e intuitivo","Fácil de entender sin experiencia especial."],en:["Simple and intuitive","Easy to understand without special experience."]},
+{es:["Información perceptible","Visual + sonoro + táctil."],en:["Perceptible information","Visual + auditory + tactile."]},
+{es:["Tolerancia al error","Minimiza riesgos y errores."],en:["Tolerance for error","Minimises hazards and mistakes."]},
+{es:["Bajo esfuerzo físico","Eficiente y cómodo, fatiga mínima."],en:["Low physical effort","Efficient and comfortable, minimal fatigue."]},
+{es:["Tamaño y espacio","Espacio para aproximación, alcance y uso."],en:["Size and space","Space for approach, reach and use."]},
+];
+
+const barriers=[
+{t:{es:"Escalones en entrada",en:"Steps at entrance"},cat:"movilidad",tip:"Edificios",desc:{es:"Bloquea a silla de ruedas, andador y carrito.",en:"Blocks wheelchair, walker and stroller users."},sol:{es:"Rampa ≤1:12 (ideal ≤1:15), plataforma o elevador. Pasamanos a ambos lados.",en:"Ramp ≤1:12 (ideally ≤1:15), platform or lift. Handrails both sides."}},
+{t:{es:"Ruta estrecha o sin giro",en:"Narrow route / no turning"},cat:"movilidad",tip:"Todos",desc:{es:"No permite pasar ni girar.",en:"Does not allow passing or turning."},sol:{es:"Ancho ≥1.200 mm, giro 1.500 mm (ADA 915 mm / 1.525 mm).",en:"Width ≥1,200 mm, turning 1,500 mm (ADA 915 mm / 1,525 mm)."}},
+{t:{es:"Puertas estrechas o pesadas",en:"Narrow or heavy doors"},cat:"movilidad",tip:"Edificios",desc:{es:"Imposible abrir sin ayuda.",en:"Impossible to open without help."},sol:{es:"Hueco ≥850-900 mm (ADA 815 mm), maniobra a ambos lados, apertura accesible.",en:"Clear opening ≥850-900 mm (ADA 815 mm), manoeuvring both sides, accessible opening."}},
+{t:{es:"Ascensor pequeño/inexistente",en:"Small / missing lift"},cat:"movilidad",tip:"Edificios",desc:{es:"Plantas superiores inaccesibles.",en:"Upper floors inaccessible."},sol:{es:"Ascensor con giro completo, braille y señal acústica.",en:"Lift with full turning, Braille and audible signals."}},
+{t:{es:"Aseos no adaptados",en:"Inaccessible toilets"},cat:"movilidad",tip:"Todos",desc:{es:"Sin autonomía ni privacidad.",en:"No autonomy or privacy."},sol:{es:"Giro 1.500 mm, barras, alturas accesibles. Cambiador inclusivo.",en:"1,500 mm turning, grab bars, accessible heights. Changing Places toilet."}},
+{t:{es:"Firmes irregulares y rejillas",en:"Uneven surfaces and grates"},cat:"movilidad",tip:"Exterior",desc:{es:"Atrapan ruedas y bastones.",en:"Trap wheels and canes."},sol:{es:"Firme firme/antideslizante, rejillas enrasadas, vados rebajados.",en:"Firm/slip-resistant surface, flush grates, dropped kerbs."}},
+{t:{es:"Sin señalización táctil/visual",en:"No tactile/visual signage"},cat:"visual",tip:"Todos",desc:{es:"No se orienta ni se localizan aseos/salidas.",en:"Cannot orient or find toilets/exits."},sol:{es:"Contraste, pictogramas, braille, planos hápticos, Navilens.",en:"Contrast, pictograms, Braille, tactile maps, Navilens."}},
+{t:{es:"Semáforos sin acústica",en:"Signals without audio"},cat:"visual",tip:"Calle",desc:{es:"Cruzar es inseguro sin vista.",en:"Crossing is unsafe without sight."},sol:{es:"Señal acústica/vibración, botoneras táctiles.",en:"Audible/vibration signals, tactile buttons."}},
+{t:{es:"Sin bucle ni alarmas visuales",en:"No hearing loop / visual alarms"},cat:"auditiva",tip:"Edificios",desc:{es:"Avisos inaudibles en ruido.",en:"Announcements inaudible in noise."},sol:{es:"Bucle inductivo, subtítulos, alarmas visuales.",en:"Hearing loop, captions, visual alarms."}},
+{t:{es:"Información en un solo canal",en:"Single-channel information"},cat:"auditiva visual",tip:"Todos",desc:{es:"Solo visual o solo sonoro excluye.",en:"Visual-only or audio-only excludes."},sol:{es:"Visual + sonoro + táctil. Lectura fácil.",en:"Visual + auditory + tactile. Easy-read."}},
+{t:{es:"Señalización compleja",en:"Complex signage"},cat:"cognitiva",tip:"Todos",desc:{es:"Desorientación y ansiedad.",en:"Disorientation and anxiety."},sol:{es:"Lectura fácil, pictogramas, colores, descanso.",en:"Easy-read, pictograms, colour wayfinding, rest areas."}},
+{t:{es:"Mostradores y gradas altos",en:"High counters and stands"},cat:"movilidad",tip:"Deporte",desc:{es:"No se puede participar sentado.",en:"Cannot participate seated."},sol:{es:"Doble altura, plazas reservadas, acceso a pista/piscina.",en:"Dual height, reserved seats, access to pitch/pool."}},
+{t:{es:"Evacuación no accesible",en:"Inaccessible evacuation"},cat:"todas",tip:"Todos",desc:{es:"Planes solo visuales/sonoros.",en:"Visual/audio-only plans."},sol:{es:"Rutas accesibles, refugio, planes táctiles, alarmas multisensoriales.",en:"Accessible routes, refuge, tactile plans, multisensory alarms."}},
+];
+
+const checklistData=[
+{group:{es:"A · Llegada e itinerario (ISO/ADA)",en:"A · Arrival and route (ISO/ADA)"},items:[
+{id:"a1",t:{es:"Acceso sin escalones",en:"Step-free entrance"},s:{es:"Rampa ≤1:12, plataforma o elevador.",en:"Ramp ≤1:12, platform or lift."}},
+{id:"a2",t:{es:"Ruta ≥1.200 mm con giro 1.500 mm",en:"Route ≥1,200 mm with 1,500 mm turning"},s:{es:"Sin obstáculos; espacios de cruce.",en:"Obstacle-free; passing spaces."}},
+{id:"a3",t:{es:"Vados y firme antideslizante",en:"Dropped kerbs and slip-resistant surface"},s:{es:"Transversal ≤1:48; rejillas ≤13 mm.",en:"Cross slope ≤1:48; grates ≤13 mm."}},
+{id:"a4",t:{es:"Aparcamiento/parada accesible",en:"Accessible parking/stop"},s:{es:"Plazas reservadas señalizadas.",en:"Marked reserved bays."}}]},
+{group:{es:"B · Puertas y verticalidad",en:"B · Doors and vertical access"},items:[
+{id:"b1",t:{es:"Puertas ≥850 mm con maniobra",en:"Doors ≥850 mm with manoeuvring"},s:{es:"Apertura accesible, cierre lento.",en:"Accessible opening, slow closing."}},
+{id:"b2",t:{es:"Ascensor con giro, braille y señal acústica",en:"Lift with turning, Braille and audio"},s:{es:"Botonera a altura accesible.",en:"Controls at accessible height."}},
+{id:"b3",t:{es:"Pasamanos a ambos lados",en:"Handrails both sides"},s:{es:"Inicio/fin señalizados.",en:"Start/end marked."}},
+{id:"b4",t:{es:"Mostradores a doble altura",en:"Dual-height counters"},s:{es:"Uso sentado y de pie.",en:"Seated and standing use."}}]},
+{group:{es:"C · Aseos, vestuarios y deporte",en:"C · Toilets, changing and sport"},items:[
+{id:"c1",t:{es:"Aseo con giro 1.500 mm y barras",en:"Toilet with 1,500 mm turning and bars"},s:{es:"Alturas accesibles.",en:"Accessible heights."}},
+{id:"c2",t:{es:"Vestuarios con acompañante",en:"Changing rooms with companion"},s:{es:"Acceso a pista/piscina.",en:"Access to pitch/pool."}},
+{id:"c3",t:{es:"Gradas con plazas reservadas",en:"Stands with reserved seats"},s:{es:"Visibilidad garantizada.",en:"Guaranteed sightlines."}},
+{id:"c4",t:{es:"Cambiador inclusivo",en:"Changing Places toilet"},s:{es:"Camilla/inodoro regulables, grúa.",en:"Adjustable bench/toilet, hoist."}}]},
+{group:{es:"D · Comunicación (CRPD Art. 9.2)",en:"D · Communication (CRPD Art. 9.2)"},items:[
+{id:"d1",t:{es:"Contraste, pictogramas y braille",en:"Contrast, pictograms and Braille"},s:{es:"Aseos, salidas, peligros.",en:"Toilets, exits, hazards."}},
+{id:"d2",t:{es:"Lectura fácil y formatos accesibles",en:"Easy-read and accessible formats"},s:{es:"Planos hápticos, web accesible.",en:"Tactile maps, accessible web."}},
+{id:"d3",t:{es:"Bucle, subtítulos y alarmas visuales",en:"Loop, captions and visual alarms"},s:{es:"Mostradores y salas.",en:"Counters and halls."}},
+{id:"d4",t:{es:"Avisos acústicos + visuales",en:"Audio + visual announcements"},s:{es:"Doble canal siempre.",en:"Always dual channel."}}]},
+{group:{es:"E · Seguridad y gestión",en:"E · Safety and management"},items:[
+{id:"e1",t:{es:"Evacuación con áreas de rescate",en:"Evacuation with refuge areas"},s:{es:"Planes táctiles/lectura fácil.",en:"Tactile/easy-read plans."}},
+{id:"e2",t:{es:"Iluminación uniforme",en:"Uniform lighting"},s:{es:"Sin deslumbramientos.",en:"No glare."}},
+{id:"e3",t:{es:"Personal formado y mantenimiento",en:"Trained staff and maintenance"},s:{es:"La accesibilidad se mantiene.",en:"Accessibility is maintained."}},
+{id:"e4",t:{es:"Auditoría con personas usuarias",en:"Audit with users"},s:{es:"Nada sobre nosotros sin nosotros.",en:"Nothing about us without us."}}]},
+];
+
+const solutions=[
+{el:{es:"Ruta accesible",en:"Accessible route"},m:{es:"Ancho ≥1.200 mm; giro 1.500 mm; transversal ≤1:48",en:"Width ≥1,200 mm; turning 1,500 mm; cross slope ≤1:48"},i:{es:"Ancho ≥48\"; giro 60\"; transversal ≤1:48",en:"Width ≥48\"; turning 60\"; cross slope ≤1:48"},why:{es:"Paso y giro de silla",en:"Wheelchair passing and turning"}},
+{el:{es:"Puertas",en:"Doors"},m:{es:"Hueco ≥850-900 mm; maniobra a ambos lados",en:"Clear opening ≥850-900 mm; manoeuvring both sides"},i:{es:"Hueco ≥32\"-36\"; maniobra a ambos lados",en:"Clear opening ≥32\"-36\"; manoeuvring both sides"},why:{es:"Autonomía sin ayuda",en:"Independent use"}},
+{el:{es:"Rampas",en:"Ramps"},m:{es:"≤1:12, ideal ≤1:15; ancho ≥1.200 mm; pasamanos 865-965 mm",en:"≤1:12, ideally ≤1:15; width ≥1,200 mm; handrails 865-965 mm"},i:{es:"≤1:12, ideal ≤1:15; ancho ≥36\"-48\"; pasamanos 34\"-38\"",en:"≤1:12, ideally ≤1:15; width ≥36\"-48\"; handrails 34\"-38\""},why:{es:"Subir sin ayuda",en:"Climb independently"}},
+{el:{es:"Ascensores",en:"Lifts"},m:{es:"Cabina ≥1.100×2.100 mm; botonera 900-1.100 mm con braille",en:"Cab ≥1,100×2,100 mm; controls 900-1,100 mm with Braille"},i:{es:"Cabina ≥43\"×83\"; botonera 35\"-43\" con braille",en:"Cab ≥43\"×83\"; controls 35\"-43\" with Braille"},why:{es:"Acceso vertical autónomo",en:"Independent vertical access"}},
+{el:{es:"Aseos",en:"Toilets"},m:{es:"Giro 1.500 mm; barras; alturas accesibles",en:"1,500 mm turning; grab bars; accessible heights"},i:{es:"Giro 60\"; barras; alturas accesibles",en:"60\" turning; grab bars; accessible heights"},why:{es:"Privacidad y autonomía",en:"Privacy and autonomy"}},
+{el:{es:"Exterior/parques",en:"Outdoor/parks"},m:{es:"Rejillas ≤13 mm; vados; bancos con hueco; fuentes doble altura",en:"Grates ≤13 mm; dropped kerbs; benches with wheelchair space; dual-height fountains"},i:{es:"Rejillas ≤1/2\"; vados; bancos con hueco; fuentes doble altura",en:"Grates ≤1/2\"; dropped kerbs; benches with space; dual-height fountains"},why:{es:"Recorridos continuos",en:"Continuous routes"}},
+{el:{es:"Deporte",en:"Sport"},m:{es:"Acceso a pista/piscina; vestuarios con acompañante; gradas reservadas",en:"Access to pitch/pool; companion changing; reserved stands"},i:{es:"Acceso a pista/piscina; vestuarios con acompañante; gradas reservadas",en:"Access to pitch/pool; companion changing; reserved stands"},why:{es:"Participación plena",en:"Full participation"}},
+{el:{es:"Evacuación",en:"Evacuation"},m:{es:"Rutas accesibles; refugio; planes táctiles; alarmas multisensoriales",en:"Accessible routes; refuge; tactile plans; multisensory alarms"},i:{es:"Rutas accesibles; refugio; planes táctiles; alarmas multisensoriales",en:"Accessible routes; refuge; tactile plans; multisensory alarms"},why:{es:"Seguridad para todas",en:"Safety for everyone"}},
+];
+
+// Conversions are approximate, not substitute compliance requirements.
+solutions[0].i={es:'Ancho recomendado ≥47,24 pulgadas; giro 59,06 pulgadas; transversal ≤1:48. ADA: ruta ≥36 pulgadas y giro circular ≥60 pulgadas.',en:'Suggested width ≥47.24 inches; turning 59.06 inches; cross slope ≤1:48. ADA: route ≥36 inches and circular turning ≥60 inches.'};
+solutions[1].i={es:'Hueco recomendado ≥33,46–35,43 pulgadas; maniobra a ambos lados. ADA: hueco ≥32 pulgadas.',en:'Suggested clear opening ≥33.46–35.43 inches; manoeuvring both sides. ADA: clear opening ≥32 inches.'};
+solutions[2].i={es:'≤1:12, preferible ≤1:15; ancho recomendado ≥47,24 pulgadas; pasamanos 34–38 pulgadas (ADA).',en:'≤1:12, preferably ≤1:15; suggested width ≥47.24 inches; handrails 34–38 inches (ADA).'};
+solutions[3].m={es:'Dimensiones según tipo de cabina, puertas, aproximación y normativa local. Verificar maniobra y controles táctiles/acústicos.',en:'Dimensions depend on cab layout, doors, approach and local requirements. Verify manoeuvring and tactile/audible controls.'};
+solutions[3].i=solutions[3].m;
+solutions[4].i={es:'Giro de referencia 59,06 pulgadas (1.500 mm); ADA circular ≥60 pulgadas. Verificar transferencias, barras y aparatos.',en:'Reference turning 59.06 inches (1,500 mm); ADA circular ≥60 inches. Verify transfers, bars and fixtures.'};
+solutions[5].i={es:'Rejillas ≤0,51 pulgadas como conversión de 13 mm; ADA ≤1/2 pulgada. Vados y fuentes accesibles.',en:'Grates ≤0.51 inches as conversion of 13 mm; ADA ≤1/2 inch. Accessible kerbs and fountains.'};
+const TYPES={es:['Edificio','Zona verde','Polideportivo','Transporte','Mixto'],en:['Building','Green space','Sports facility','Transport','Mixed']};
+const ANSWERS={};
+function t(key){return I18N[LANG][key]||key}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function unitsText(text){if(UNITS==='metric')return text;return text.replace(/(\d[\d.,]*)\s*mm/g,(_,n)=>{const value=Number(n.replace(/[.,]/g,''));return (value/25.4).toFixed(2)+(LANG==='es'?' pulgadas':' inches')});}
+function renderPrinciples(){document.getElementById('principlesGrid').innerHTML=principles.map((p,i)=>`<div class="card"><h3>${i+1}. ${p[LANG][0]}</h3><p>${p[LANG][1]}</p></div>`).join('')}
+function renderBarriers(f='todas'){const tips={Edificios:'Buildings',Todos:'All settings',Exterior:'Outdoor',Calle:'Street',Deporte:'Sport'};document.getElementById('barrierGrid').innerHTML=barriers.filter(b=>f==='todas'||b.cat==='todas'||b.cat.includes(f)).map(b=>`<article class="card barrier ${b.cat.split(' ')[0]}"><span class="pill pill-teal">${LANG==='en'?tips[b.tip]:b.tip}</span><h3>${b.t[LANG]}</h3><p>${b.desc[LANG]}</p><div class="solucion"><strong>${t('sol')}</strong> ${unitsText(b.sol[LANG])}</div></article>`).join('')}
+function renderChecklist(){document.getElementById('checklist').innerHTML=checklistData.map(g=>`<div style="margin-top:18px"><h3>${g.group[LANG]}</h3>${g.items.map(it=>`<fieldset class="check-item"><legend>${unitsText(it.t[LANG])}</legend><small style="width:100%">${unitsText(it.s[LANG])}</small>${[2,1,0].map(v=>`<input type="radio" name="${it.id}" value="${v}" id="${it.id}-${v}" ${ANSWERS[it.id]===v?'checked':''}><label for="${it.id}-${v}">${t(v===2?'yes':v===1?'partial':'no')}</label>`).join('')}</fieldset>`).join('')}</div>`).join('')}
+function renderSolutions(){document.getElementById('solutionsBody').innerHTML=solutions.map(s=>`<tr><td>${s.el[LANG]}</td><td>${UNITS==='metric'?s.m[LANG]:s.i[LANG]}</td><td>${s.why[LANG]}</td></tr>`).join('')}
+function getResult(){let total=0,count=0;const fails=[];checklistData.forEach(g=>g.items.forEach(it=>{if(it.id in ANSWERS){count++;total+=ANSWERS[it.id];if(ANSWERS[it.id]<2)fails.push(it);}}));return{total,count,pct:count?Math.round(total/(count*2)*100):null,fails};}
+function save(){try{localStorage.setItem('universal-audit-v2',JSON.stringify({answers:ANSWERS,name:document.getElementById('placeName').value,type:document.getElementById('placeType').selectedIndex,lang:LANG,units:UNITS}));}catch(e){}}
+function calculateScore(){const r=getResult();document.getElementById('scoreBig').textContent=r.pct===null?'—':r.pct+'%';document.getElementById('progressBar').style.width=(r.pct||0)+'%';document.getElementById('scoreLabel').textContent=r.pct===null?t('scorePrompt'):r.count<20?(LANG==='es'?'Resultado provisional: auditoría incompleta':'Provisional result: incomplete audit'):r.pct>=90?t('universal'):r.pct>=70?t('accessible'):r.pct>=40?t('partialLevel'):t('notAccessible');document.getElementById('scoreDetail').textContent=LANG==='es'?`${r.count}/20 respuestas · ${r.total}/${r.count*2} puntos evaluados. No acredita cumplimiento legal.`:`${r.count}/20 answered · ${r.total}/${r.count*2} assessed points. Not proof of legal compliance.`;document.getElementById('recommendations').innerHTML=r.fails.length?r.fails.map(it=>`<li>${esc(t('improve')+unitsText(it.t[LANG]))}</li>`).join(''):`<li>${LANG==='es'?'Sin mejoras detectadas en las respuestas evaluadas; comprueba los ítems pendientes.':'No improvements identified in assessed answers; check pending items.'}</li>`;save();}
+function setLang(l){LANG=l;document.documentElement.lang=l;document.title=I18N[l].brand;document.querySelectorAll('[data-i18n]').forEach(el=>{if(I18N[l][el.dataset.i18n])el.textContent=I18N[l][el.dataset.i18n]});['es','en'].forEach(v=>{const b=document.getElementById(v==='es'?'btnES':'btnEN');b.classList.toggle('active',l===v);b.setAttribute('aria-pressed',String(l===v));});const sel=document.getElementById('placeType');const index=sel.selectedIndex;[...sel.options].forEach((o,i)=>{o.textContent=TYPES[l][i];o.value=String(i)});sel.selectedIndex=index;document.getElementById('placeName').placeholder=l==='es'?'Ej.: Biblioteca, parque, centro deportivo':'E.g. library, park, sports centre';document.getElementById('btnMetric').textContent=l==='es'?'Métrico':'Metric';document.getElementById('btnImperial').textContent=l==='es'?'Imperial':'Imperial';document.querySelector('nav').setAttribute('aria-label',l==='es'?'Principal':'Main');document.querySelector('.toolbar').setAttribute('aria-label',l==='es'?'Idioma y unidades':'Language and units');document.querySelectorAll('#mundo .pill').forEach((el,i)=>el.textContent=(l==='es'?['Ejemplo','Parcial','Ejemplo','Ejemplo','Contraste','Ejemplo']:['Example','Partial','Example','Example','Contrast','Example'])[i]);document.getElementById('scoreBig').setAttribute('aria-live','polite');renderPrinciples();renderBarriers(document.querySelector('.chip.active')?.dataset.filter||'todas');renderChecklist();renderSolutions();calculateScore();}
+function setUnits(u){UNITS=u;['metric','imperial'].forEach(v=>{const b=document.getElementById(v==='metric'?'btnMetric':'btnImperial');b.classList.toggle('active',u===v);b.setAttribute('aria-pressed',String(u===v));});renderBarriers(document.querySelector('.chip.active')?.dataset.filter||'todas');renderChecklist();renderSolutions();calculateScore();}
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false')});c.classList.add('active');c.setAttribute('aria-pressed','true');renderBarriers(c.dataset.filter);}));
+document.getElementById('checklist').addEventListener('change',e=>{if(e.target.type==='radio'){ANSWERS[e.target.name]=Number(e.target.value);calculateScore();}});
+document.getElementById('placeName').addEventListener('input',save);document.getElementById('placeType').addEventListener('change',save);
+function resetChecklist(){Object.keys(ANSWERS).forEach(k=>delete ANSWERS[k]);renderChecklist();calculateScore();}
+function buildEnglishReport(){const r=getResult();const name=esc(document.getElementById('placeName').value||'Unnamed space');const status=v=>v===2?'Yes':v===1?'Partial':v===0?'No':'Not assessed';return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Accessibility audit — ${name}</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:32px auto;padding:16px;line-height:1.6;color:#142f29}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:10px;text-align:left}th{background:#0f766e;color:#fff}h1,h2{color:#0f766e}tr{break-inside:avoid}</style></head><body><h1>Universal Accessibility — Indicative Audit</h1><p><b>Space:</b> ${name}<br><b>Type:</b> ${TYPES.en[document.getElementById('placeType').selectedIndex]}<br><b>Date:</b> ${new Date().toLocaleDateString('en-GB')}<br><b>Units:</b> ${UNITS==='metric'?'Metric (mm)':'Imperial (inches; conversions approximate)'}<br><b>Indicative score:</b> ${r.pct===null?'Not assessed':r.pct+'%'} — ${r.count}/20 answered (${r.total}/${r.count*2} assessed points).</p><p>This educational pre-audit is not a certification of accessibility or legal compliance. Unanswered items are not counted as failures. Converting units does not establish ADA compliance. Verify the applicable local law and detailed requirements with qualified professionals and users.</p><h2>Full checklist</h2>${checklistData.map(g=>`<h3>${g.group.en}</h3><table><tr><th>Criterion</th><th>Answer</th></tr>${g.items.map(it=>`<tr><td>${esc(englishUnits(it.t.en))}<br><small>${esc(englishUnits(it.s.en))}</small></td><td>${status(ANSWERS[it.id])}</td></tr>`).join('')}</table>`).join('')}<h2>Priority improvement plan</h2><ul>${r.fails.length?r.fails.map(it=>`<li>${esc(englishUnits(it.t.en))} — ${status(ANSWERS[it.id])}</li>`).join(''):'<li>No improvements identified in assessed answers. Review pending items.</li>'}</ul><h2>Reference criteria</h2><table><tr><th>Element</th><th>Guidance</th></tr>${solutions.map(s=>`<tr><td>${s.el.en}</td><td>${UNITS==='metric'?s.m.en:s.i.en}</td></tr>`).join('')}</table><p>Frameworks: UN CRPD · ISO 21542:2021 · EN 17210 · Directive (EU) 2019/882 (scope limited to covered products/services; built environment provisions depend on national implementation) · ADA Standards (US).</p><p>Sources: <a href="https://www.access-board.gov/ada/">US Access Board</a> · <a href="https://www.iso.org/standard/71860.html">ISO 21542</a> · <a href="https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng">Directive 2019/882</a></p></body></html>`;}
+function englishUnits(text){const prev=LANG;LANG='en';const result=unitsText(text);LANG=prev;return result;}
+function exportEnglish(){const html=buildEnglishReport();const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Universal_Accessibility_Audit_EN.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);}
+try{const d=JSON.parse(localStorage.getItem('universal-audit-v2')||'null');if(d){for(const g of checklistData)for(const it of g.items)if([0,1,2].includes(d.answers?.[it.id]))ANSWERS[it.id]=d.answers[it.id];document.getElementById('placeName').value=d.name||'';document.getElementById('placeType').selectedIndex=Number.isInteger(d.type)&&d.type>=0&&d.type<5?d.type:0;LANG=d.lang==='en'?'en':'es';UNITS=d.units==='imperial'?'imperial':'metric';}}catch(e){}
+setLang(LANG);setUnits(UNITS);
+</script>
+</body></html>
