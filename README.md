@@ -1,72 +1,107 @@
 # ZeroBarreras
 
-**Accesibilidad universal · aprender, evaluar y mejorar**
+**Accesibilidad universal · aprendizaje · evaluación orientativa · mejora continua**
 
-ZeroBarreras es una herramienta educativa y de apoyo para comprender barreras de accesibilidad en espacios físicos y organizar una revisión inicial con criterios trazables. Su propósito es ayudar a aprender, observar, documentar y priorizar mejoras junto con las personas que usan los espacios.
+ZeroBarreras es una plataforma educativa y de apoyo para comprender la accesibilidad universal, reconocer barreras en espacios y servicios, documentar observaciones y convertir los hallazgos en acciones de mejora. Su enfoque combina aprendizaje práctico, participación de las personas usuarias y registro trazable de evidencias.
 
-> **Importante:** ZeroBarreras no es una certificación, no sustituye una auditoría profesional y no determina por sí sola el cumplimiento legal. Los requisitos aplicables dependen del país, del tipo de espacio, de la actividad y de la edición vigente de cada norma.
+La accesibilidad no se reduce a una lista de medidas: implica que las personas puedan llegar, orientarse, comprender la información, utilizar servicios y participar en condiciones de igualdad, autonomía, seguridad y dignidad.
 
-## Qué incluye actualmente
+> **Alcance y responsabilidad:** ZeroBarreras es una herramienta educativa y de apoyo a revisiones preliminares. No es una auditoría profesional acreditada, no certifica accesibilidad ni determina automáticamente el cumplimiento legal. Los requisitos dependen de la jurisdicción, el uso, el tipo de espacio y la versión vigente de cada disposición. Las conclusiones técnicas y legales requieren profesionales competentes y participación de las personas afectadas.
 
-- Marco introductorio de accesibilidad universal y diseño universal.
-- Explorador de barreras relacionadas con movilidad, visión, audición y comprensión.
-- Principios del diseño universal.
-- Preauditoría interactiva para registrar observaciones y calcular una valoración orientativa.
-- Soluciones y referencias dimensionales que deben contrastarse con la normativa local.
-- Contenidos bilingües español / inglés y controles de lectura, contraste y unidades.
-- Módulo de evidencias para inventariar requisitos, registrar mediciones, observaciones, revisiones, acciones correctivas y recomprobaciones.
-- Exportación de informes y copias locales de datos.
+## Propósito del proyecto
 
-## Cómo empezar
+- **Enseñar:** explicar derechos, accesibilidad, diseño universal y ajustes razonables mediante contenidos y actividades.
+- **Reconocer:** explorar barreras físicas, visuales, auditivas, cognitivas, sensoriales y relacionadas con la seguridad.
+- **Analizar:** comprender qué tarea se ve afectada, en qué contexto y para quién puede suponer una barrera.
+- **Documentar:** registrar criterios, fuentes, métodos, mediciones, observaciones, evidencias y limitaciones.
+- **Priorizar:** organizar acciones correctivas según impacto, urgencia, autonomía, seguridad y viabilidad.
+- **Comprobar:** revisar los cambios y documentar si la mejora funciona en condiciones comparables.
 
-1. Abre `index.html` en un navegador moderno o publica el contenido estático en un servicio de hosting.
-2. Revisa primero el marco universal y los principios de diseño.
-3. Explora las barreras y analiza cómo afectan a distintas personas y tareas.
-4. Realiza una preauditoría de un espacio. Distingue siempre entre **conforme**, **no conforme** y **pendiente**.
-5. Para trabajos documentales, define el alcance y el inventario antes de introducir evidencias.
-6. Guarda una copia de seguridad de los datos y genera el informe cuando corresponda.
+## Funcionalidades actuales
+
+| Área | Capacidades |
+|---|---|
+| Marco educativo | Conceptos de accesibilidad universal, derechos y diseño universal |
+| Explorador de barreras | Categorías y ejemplos para analizar distintas necesidades de acceso |
+| Principios de diseño | Los siete principios del diseño universal |
+| Revisión preliminar | Lista interactiva para registrar observaciones y obtener un resumen orientativo |
+| Soluciones y referencias | Orientaciones dimensionales que deben contrastarse con la fuente y normativa local |
+| Evidencias | Inventario, criterios, métodos, mediciones, revisión, acciones y recomprobación |
+| Informes | Exportación de informes y copias locales de datos |
+| Adaptación | Contenido español/inglés, unidades métricas/imperiales, ampliación y alto contraste |
+
+La disponibilidad de cada función depende de la versión publicada en `index.html`. Las exportaciones locales no implican sincronización entre dispositivos.
+
+## Recorrido recomendado
+
+1. **Aprender:** consulta [la guía educativa](docs/GUIA_EDUCATIVA.md) y comprende los conceptos fundamentales.
+2. **Explorar:** identifica barreras y analiza su efecto sobre tareas concretas, evitando generalizaciones sobre las personas.
+3. **Definir el alcance:** registra el espacio o servicio, los límites de la revisión y las fuentes que se utilizarán.
+4. **Observar y documentar:** distingue entre hechos observados, mediciones, testimonios, hipótesis y conclusiones.
+5. **Clasificar con prudencia:** utiliza los estados conforme, no conforme, pendiente y no aplicable justificado. Un dato ausente no equivale a conformidad ni demuestra por sí solo un incumplimiento.
+6. **Priorizar mejoras:** define una acción, responsable, plazo y forma de comprobación.
+7. **Revisar:** documenta la recomprobación y conserva el historial de cambios.
+8. **Respaldar:** exporta periódicamente una copia de los datos locales y guárdala en un lugar seguro.
 
 ## Estructura del repositorio
 
-| Ruta | Propósito |
+| Ruta | Responsabilidad |
 |---|---|
 | `index.html` | Aplicación web principal y módulos interactivos |
-| `App_v2_ANTERIOR.html` | Versión anterior conservada como referencia |
+| `App_v2_ANTERIOR.html` | Versión histórica conservada como referencia |
+| `README.md` | Presentación, alcance, uso y mantenimiento del proyecto |
+| `docs/GUIA_EDUCATIVA.md` | Ruta de aprendizaje, actividades y evaluación |
+| `docs/CRITERIOS_DE_CALIDAD.md` | Criterios editoriales, técnicos, de accesibilidad y privacidad |
+| `docs/PLAN_DE_EVOLUCION.md` | Prioridades y etapas de evolución del producto |
 | `Accesibilidad Universal Global ES-EN — Guía revisada.docx` | Documento de referencia bilingüe |
 | `Método de recogida y validación de evidencias — v3.docx` | Método documental de evidencias |
-| `docs/GUIA_EDUCATIVA.md` | Ruta de aprendizaje y actividades |
-| `docs/CRITERIOS_DE_CALIDAD.md` | Criterios editoriales, accesibilidad y validación |
 
-## Principios de calidad
+## Principios de diseño y contenido
 
-- **Enfoque de derechos:** la accesibilidad es una condición para la participación en igualdad.
-- **Nada sobre las personas sin las personas:** incluir a personas con discapacidad en el diagnóstico y la evaluación.
-- **Lenguaje respetuoso:** describir barreras del entorno, no definir a las personas por sus diagnósticos.
-- **Evidencia verificable:** registrar fuente, fecha, método, condiciones, unidad y limitaciones.
-- **Transparencia:** no convertir una lista parcial en una puntuación universal ni en una declaración de cumplimiento.
-- **Privacidad:** evitar nombres, rostros, datos médicos y otros datos personales innecesarios en evidencias.
-- **Mejora continua:** asignar responsables, plazos y una comprobación posterior.
+1. **Enfoque de derechos:** la accesibilidad es una condición para la participación en igualdad.
+2. **Participación real:** incorporar a personas con discapacidad y a otras personas usuarias en el diseño, las pruebas y la evaluación.
+3. **Lenguaje respetuoso:** describir las barreras del entorno y respetar la terminología elegida por cada persona.
+4. **Rigor y trazabilidad:** registrar fuente, jurisdicción, edición, fecha, método, unidad, condiciones e incertidumbre cuando correspondan.
+5. **Transparencia:** no convertir una lista parcial o un porcentaje de cobertura en una puntuación universal o certificación.
+6. **Privacidad desde el diseño:** minimizar datos personales y proteger los archivos de evidencia y las exportaciones.
+7. **Mejora continua:** asignar responsables, plazos, revisiones y comprobaciones posteriores.
+
+## Accesibilidad de la propia plataforma
+
+La aplicación debe evaluarse de forma continua, no solo utilizarse para evaluar otros espacios. La revisión incluye navegación por teclado, foco visible, estructura semántica, etiquetas y mensajes comprensibles, contraste, ampliación de texto, adaptación móvil, preferencias de movimiento reducido y pruebas con tecnologías de asistencia y personas usuarias.
+
+WCAG 2.2 es una referencia para el contenido web. No sustituye los requisitos aplicables al entorno construido, productos o servicios.
+
+## Privacidad y gestión de datos
+
+- La aplicación actual utiliza almacenamiento local del navegador para determinados datos; no debe asumirse que existe una cuenta o sincronización remota.
+- Los datos pueden perderse si se borra el almacenamiento del navegador o se cambia de dispositivo. Exporta copias de seguridad.
+- Evita registrar nombres, rostros, diagnósticos, datos médicos o información de contacto innecesaria.
+- Trata los informes y archivos JSON exportados como documentos potencialmente sensibles.
+- No publiques evidencias personales en este repositorio ni en otros espacios públicos.
+- Revisa el contenido de una copia antes de importarla y conserva un respaldo previo.
 
 ## Límites conocidos
 
-- La aplicación se entrega como una página HTML con lógica integrada; no debe asumirse que sus datos locales se sincronizan entre dispositivos.
-- Una fotografía o una medición registrada no demuestra por sí sola que un requisito se cumpla.
-- Las medidas mostradas son referencias educativas; deben comprobarse contra la norma vigente y la jurisdicción correspondiente.
-- Los ejemplos internacionales necesitan contexto y fuentes verificables antes de utilizarse como evidencia comparativa.
-- La herramienta no autentica revisores ni certifica la integridad técnica de archivos o evidencias.
+- La aplicación principal está concentrada en un archivo HTML con estilos y lógica integrados.
+- Las valoraciones son orientativas y dependen del alcance y de la calidad del inventario registrado.
+- Una fotografía, una medición o una declaración aislada no demuestra por sí sola el cumplimiento de un requisito.
+- Las referencias internacionales no son intercambiables: cada criterio debe vincularse a su jurisdicción, alcance y edición.
+- La herramienta no acredita la identidad de revisores ni certifica la autenticidad o suficiencia técnica de los archivos aportados.
+- Los casos ilustrativos necesitan fuentes verificables, contexto y fecha de revisión antes de presentarse como evidencia factual.
 
 ## Referencias esenciales
 
 - [Convención sobre los Derechos de las Personas con Discapacidad — Naciones Unidas](https://www.un.org/development/desa/disabilities/convention-on-the-rights-of-persons-with-disabilities.html)
 - [Discapacidad — Organización Mundial de la Salud](https://www.who.int/news-room/fact-sheets/detail/disability-and-health)
 - [Web Content Accessibility Guidelines (WCAG) 2.2 — W3C](https://www.w3.org/TR/WCAG22/)
-- [European Accessibility Act — Comisión Europea](https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/union-equality-strategy-rights-persons-disabilities-2021-2030/european-accessibility-act_en)
+- [Diseño universal — Center for Excellence in Universal Design](https://universaldesign.ie/what-is-universal-design/)
 - [ADA Standards for Accessible Design — Departamento de Justicia de EE. UU.](https://www.ada.gov/law-and-regs/design-standards/2010-stds/)
 
-Las normas ISO y EN completas pueden estar sujetas a licencia. No se reproducen aquí; consulta la edición oficial y la legislación nacional aplicable.
+Las normas ISO y EN completas pueden estar sujetas a licencia. Consulta siempre la edición oficial y la legislación nacional aplicable; no se reproducen aquí textos normativos protegidos.
 
-## Desarrollo
+## Desarrollo y contribución
 
-Antes de cambiar cálculos o criterios técnicos, documenta el requisito, su fuente y edición, el alcance, el método de comprobación y los casos de prueba. Conserva los datos existentes y evita migraciones destructivas.
+Antes de modificar criterios técnicos o cálculos, documenta el requisito, la fuente y edición, la jurisdicción, el alcance, el método de comprobación y los casos de prueba. Mantén la compatibilidad de los datos existentes, evita migraciones destructivas y prueba español e inglés después de cada cambio.
 
-Consulta [docs/CRITERIOS_DE_CALIDAD.md](docs/CRITERIOS_DE_CALIDAD.md) y [docs/GUIA_EDUCATIVA.md](docs/GUIA_EDUCATIVA.md).
+Consulta [los criterios de calidad](docs/CRITERIOS_DE_CALIDAD.md) y [el plan de evolución](docs/PLAN_DE_EVOLUCION.md).
