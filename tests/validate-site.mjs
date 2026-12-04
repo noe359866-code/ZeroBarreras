@@ -55,14 +55,16 @@ for (const item of items) {
 }
 
 assert.ok(firstScript.includes("CHECKLIST_TOTAL"), "The score must use the checklist count derived from the data.");
-const unitsFunction = firstScript.match(/function unitsText\\(text\\)\\{[^\\n]*\\}/);
-assert.ok(unitsFunction, "The measurement conversion helper could not be located.");
+const unitsStart = firstScript.indexOf("function unitsText(text){");
+const unitsEnd = firstScript.indexOf("\\nfunction renderPrinciples", unitsStart);
+assert.ok(unitsStart >= 0 && unitsEnd > unitsStart, "The measurement conversion helper could not be located.");
+const unitsFunction = firstScript.slice(unitsStart, unitsEnd).trim();
 
 function convertUnits(language, units, value) {
   return runInNewContext(
     "(() => { const LANG = " + JSON.stringify(language) +
     "; const UNITS = " + JSON.stringify(units) +
-    "; " + unitsFunction[0] + "; return unitsText(" + JSON.stringify(value) + "); })()"
+    "; " + unitsFunction + "; return unitsText(" + JSON.stringify(value) + "); })()"
   );
 }
 
