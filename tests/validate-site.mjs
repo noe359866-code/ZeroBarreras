@@ -42,7 +42,7 @@ for (const anchor of anchors) {
   assert.ok(idSet.has(anchor), "The internal link #" + anchor + " has no static target.");
 }
 
-const checklistMatch = firstScript.match(/const checklistData\s*=\s*(\[[\s\S]*?\n\]);\s*const ANSWERS/);
+const checklistMatch = firstScript.match(/const checklistData\s*=\s*(\[[\s\S]*?\n\]);/);
 assert.ok(checklistMatch, "The review checklist could not be located.");
 const checklist = runInNewContext("(" + checklistMatch[1] + ")");
 const items = checklist.flatMap(group => group.items);
