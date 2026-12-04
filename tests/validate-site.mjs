@@ -55,6 +55,23 @@ for (const item of items) {
 }
 
 assert.ok(firstScript.includes("CHECKLIST_TOTAL"), "The score must use the checklist count derived from the data.");
+const unitsFunction = firstScript.match(/function unitsText\\(text\\)\\{[^\\n]*\\}/);
+assert.ok(unitsFunction, "The measurement conversion helper could not be located.");
+
+function convertUnits(language, units, value) {
+  return runInNewContext(
+    "(() => { const LANG = " + JSON.stringify(language) +
+    "; const UNITS = " + JSON.stringify(units) +
+    "; " + unitsFunction[0] + "; return unitsText(" + JSON.stringify(value) + "); })()"
+  );
+}
+
+assert.equal(convertUnits("es", "metric", "0,5 mm"), "0,5 mm");
+assert.equal(convertUnits("es", "imperial", "0,5 mm"), "0.02 pulgadas");
+assert.equal(convertUnits("es", "imperial", "1.300 mm"), "51.18 pulgadas");
+assert.equal(convertUnits("en", "imperial", "0.5 mm"), "0.02 inches");
+assert.equal(convertUnits("en", "imperial", "1,300 mm"), "51.18 inches");
+
 assert.match(scripts[1][1], /async function importJSON\s*\(/, "The evidence JSON importer must remain asynchronous.");
 assert.ok(html.includes('aria-pressed="false"'), "Presentation controls must expose their initial state.");
 
