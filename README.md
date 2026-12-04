@@ -100,6 +100,16 @@ WCAG 2.2 es una referencia para el contenido web. No sustituye los requisitos ap
 
 Las normas ISO y EN completas pueden estar sujetas a licencia. Consulta siempre la edición oficial y la legislación nacional aplicable; no se reproducen aquí textos normativos protegidos.
 
+## Calidad y contribución
+
+El proyecto incluye una validación estática sin dependencias externas. Con Node.js 22 o superior, ejecuta:
+
+```bash
+node tests/validate-site.mjs
+```
+
+GitHub Actions ejecuta las mismas comprobaciones en cada push y pull request. Son pruebas de integridad y sintaxis; no sustituyen pruebas manuales con teclado, lectores de pantalla, dispositivos móviles ni la revisión técnica de criterios normativos. El proceso completo está documentado en [docs/PROCESO_DE_TRABAJO.md](docs/PROCESO_DE_TRABAJO.md).
+
 ## Desarrollo y contribución
 
 Antes de modificar criterios técnicos o cálculos, documenta el requisito, la fuente y edición, la jurisdicción, el alcance, el método de comprobación y los casos de prueba. Mantén la compatibilidad de los datos existentes, evita migraciones destructivas y prueba español e inglés después de cada cambio.

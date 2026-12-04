@@ -1,0 +1,48 @@
+name: Quality checks
+
+on:
+  push:
+    branches:
+      - main
+      - "quality/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Static integrity and syntax
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Retrieve files from the evaluated GitHub ref
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          REF="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          API="https://api.github.com/repos/${GITHUB_REPOSITORY}/contents"
+          mkdir -p tests
+          curl --fail --location --silent --show-error \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github.raw" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$API/index.html?ref=$REF" --output index.html
+          curl --fail --location --silent --show-error \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github.raw" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$API/tests/validate-site.mjs?ref=$REF" --output tests/validate-site.mjs
+          grep -o '<meta name="description" content="[^"]*"' index.html
+          grep -F '40,300' tests/validate-site.mjs
+      - name: Validate HTML application
+        run: node tests/validate-site.mjs
