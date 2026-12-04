@@ -19,13 +19,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.head_ref || github.ref_name }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Retrieve files for the evaluated branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          REF="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          BASE="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${REF}"
+          mkdir -p tests
+          curl --fail --location --silent --show-error "$BASE/index.html" --output index.html
+          curl --fail --location --silent --show-error "$BASE/tests/validate-site.mjs" --output tests/validate-site.mjs
       - name: Validate HTML application
         run: node tests/validate-site.mjs
