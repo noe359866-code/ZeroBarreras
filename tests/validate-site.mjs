@@ -56,7 +56,7 @@ for (const item of items) {
 
 assert.ok(firstScript.includes("CHECKLIST_TOTAL"), "The score must use the checklist count derived from the data.");
 const unitsStart = firstScript.indexOf("function unitsText(text){");
-const unitsEnd = firstScript.indexOf("\\nfunction renderPrinciples", unitsStart);
+const unitsEnd = firstScript.indexOf("\nfunction renderPrinciples", unitsStart);
 assert.ok(unitsStart >= 0 && unitsEnd > unitsStart, "The measurement conversion helper could not be located.");
 const unitsFunction = firstScript.slice(unitsStart, unitsEnd).trim();
 
