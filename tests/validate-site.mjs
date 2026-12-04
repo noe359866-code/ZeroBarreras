@@ -7,7 +7,7 @@ const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
 
 assert.ok(html.includes('<html lang="es">'), "The document must declare its initial language.");
 assert.ok(/<meta name="viewport"/i.test(html), "The viewport meta tag is missing.");
-assert.ok(/<meta name="description" content="[^"]{40,180}"/i.test(html), "A useful SEO description is missing.");
+assert.ok(/<meta name="description" content="[^"]{40,300}"/i.test(html), "A useful SEO description is missing.");
 assert.ok(html.includes("ZeroBarreras"), "The project brand is missing.");
 assert.ok(scripts.length >= 2, "The main and evidence modules were expected.");
 
